@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>JavaScript Interview Day 4</title>
+  <link rel="stylesheet" href="index4.css">
+</head>
+<body>
+
+  <h1>JavaScript Interview Prep - Day 4</h1>
+
+  <div class="question">
+    <h2>1. What are Objects in JavaScript?</h2>
+    <p>Objects are key-value pairs used to store multiple values together.</p>
+    <pre>const person = {
+  name: "Anish",
+  age: 24
+};</pre>
+  </div>
+
+  <div class="question">
+    <h2>2. What are Function Constructors?</h2>
+    <p>They are special functions to create multiple similar objects.</p>
+    <pre>function Person(name, age) {
+  this.name = name;
+  this.age = age;
+}
+const p1 = new Person("Anish", 24);</pre>
+  </div>
+
+  <div class="question">
+    <h2>3. Example of Inheritance using Function Constructor</h2>
+    <pre>function Person(name) {
+  this.name = name;
+}
+
+function Student(name, course) {
+  Person.call(this, name);
+  this.course = course;
+}
+
+const s1 = new Student("Anish", "MERN");</pre>
+  </div>
+
+  <div class="question">
+    <h2>4. What is the use of setTimeout?</h2>
+    <p>It delays execution of code by specified time.</p>
+    <pre>setTimeout(() => {
+  console.log("Runs after 2 seconds");
+}, 2000);</pre>
+  </div>
+
+  <div class="question">
+    <h2>5. What are Promises and why do we need them?</h2>
+    <p>They handle asynchronous tasks and avoid callback hell.</p>
+    <pre>const promise = new Promise((resolve, reject) => {
+  resolve("Success!");
+});
+promise.then(res => console.log(res));</pre>
+  </div>
+
+  <div class="question">
+    <h2>6. Purpose of async/await keywords</h2>
+    <p>To write asynchronous code in a clean, readable way.</p>
+    <pre>async function fetchData() {
+  const res = await fetch("https://api.example.com");
+  const data = await res.json();
+  console.log(data);
+}</pre>
+  </div>
+
+  <div class="question">
+    <h2>7. What is Callback Hell?</h2>
+    <p>Nested callbacks make code hard to read and maintain.</p>
+    <pre>setTimeout(() => {
+  setTimeout(() => {
+    setTimeout(() => {
+      console.log("Callback Hell");
+    }, 1000);
+  }, 1000);
+}, 1000);</pre>
+  </div>
+
+  <div class="question">
+    <h2>8. What is Promise?</h2>
+    <p>See question 5 above.</p>
+  </div>
+
+  <div class="question">
+    <h2>9. What are Arrow Functions?</h2>
+    <pre>const greet = (name) => `Hello, ${name}`;</pre>
+  </div>
+
+  <div class="question">
+    <h2>10. Example of async/await</h2>
+    <pre>const fetchData = async () => {
+  try {
+    const res = await fetch("https://jsonplaceholder.typicode.com/todos/1");
+    const data = await res.json();
+    console.log(data);
+  } catch (error) {
+    console.log("Error:", error);
+  }
+};</pre>
+  </div>
+
+  <div class="question">
+    <h2>11. Difference between null and undefined</h2>
+    <ul>
+      <li><strong>undefined</strong> - value not assigned</li>
+      <li><strong>null</strong> - intentional empty value</li>
+    </ul>
+  </div>
+
+  <div class="question">
+    <h2>12. Map and Filter Example</h2>
+    <pre>const nums = [1, 2, 3, 4, 5];
+const doubled = nums.map(n => n * 2);
+const evens = nums.filter(n => n % 2 === 0);</pre>
+  </div>
+
+  <div class="question">
+    <h2>13. Count 0's in Array</h2>
+    <pre>const arr = [0, 1, 0, 1, 0];
+const zeroCount = arr.filter(n => n === 0).length;
+console.log(zeroCount);</pre>
+  </div>
+
+  <div class="question">
+    <h2>14. Count Odd and Even Numbers</h2>
+    <pre>const nums = [1, 2, 3, 4];
+let odd = 0, even = 0;
+nums.forEach(n => n % 2 === 0 ? even++ : odd++);
+console.log("Odd:", odd, "Even:", even);</pre>
+  </div>
+
+  <div class="question">
+    <h2>15. Count Vowels in a String</h2>
+    <pre>const str = "Anish Kumar";
+const vowels = str.match(/[aeiou]/gi);
+console.log(vowels ? vowels.length : 0);</pre>
+  </div>
+
+  <div class="question">
+    <h2>16. Compare Arrays in Two Objects</h2>
+    <pre>const obj1 = {
+  name: "Anish",
+  skills: ["HTML", "CSS", "JS"]
+};
+const obj2 = {
+  name: "Kumar",
+  skills: ["HTML", "CSS", "JS"]
+};
+
+function areArraysEqual(a1, a2) {
+  if (a1.length !== a2.length) return false;
+  return a1.every((val, i) => val === a2[i]);
+}
+console.log(areArraysEqual(obj1.skills, obj2.skills));</pre>
+  </div>
+
+</body>
+</html>
